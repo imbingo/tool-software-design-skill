@@ -1,0 +1,4 @@
+interface:
+  display_name: "Tool Software Design"
+  short_description: "Unified UI and workflow rules for engineering tools"
+  default_prompt: "Use $tool-software-design to design a clear, consistent tool software UI."
