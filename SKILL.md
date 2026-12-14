@@ -5,6 +5,15 @@ description: Design, build, or review consistent engineering tool software UIs a
 
 # Tool Software Design
 
+## 做之前必读 · 每次版本更新先确定交付方式
+
+动手前先读本节，按本次用户要求确定交付方式。只改代码或文档时按需验证，不自动打包。用户需要安装包但没有明确授权正式发布时，默认走快速试用。
+
+- **快速试用**（“给我试用版”“先发 EXE 测一下”“暂不发布”）。并行执行代码检查、受影响模块测试和 Windows 打包。交付前必须通过这些检查及打包后启动自检，验证本次改动的关键路径。全量回归在后台运行，交付时说明仍在运行或失败的项目。已知会导致闪退、数据损坏或计算错误的问题必须先修复。跳过常规覆盖升级和卸载验收。仅交付标明版本及构建号的试用包，不创建发布标签、不发布到 GitHub Releases、不更新 Latest 或正式下载链接。
+- **正式发布**（用户明确要求正式发布或发布到 Releases）。必须通过代码检查、相关测试、全量回归、打包后启动自检、全新安装、覆盖升级、用户数据保留、卸载及安装包校验。只发布本轮验收通过的产物。任一必需项未通过就停止发布。
+
+从启动构建到产物可用，试用目标为 5–10 分钟，正式发布目标为 15–25 分钟。目标用于衡量流程效率，不能据此跳过必需检查。遇到基础设施故障，优先重跑失败任务，源码变化后重新验证受影响的产物。
+
 Use this skill to make tool software feel like one product family: visually consistent, easy to operate, clear about state, and resistant to stale results or invalid workflows. Favor the best patterns observed in the Surface/Rxy analyzer and Overlay Measure tools:
 
 - Surface/Rxy strength: clear engineering analysis workspace, prominent result strip, multi-view visualization, modular implementation.
